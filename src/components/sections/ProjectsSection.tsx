@@ -48,8 +48,8 @@ const projects: Project[] = [
         image: "/images/AlanBimbatiBlog.png"
     },
     {
-        title: "Sviluppatore di Bot Telegram",
-        description: "Realizzo bot Telegram automatizzati per ottimizzare flussi di lavoro, gestire dati e implementare funzioni avanzate.",
+        title: "Sviluppatore",
+        description: "Sviluppo software su misura: automazioni, gestione e analisi di dati, app web e Android, bot e integrazioni con Bitcoin e Nostr, per semplificare il lavoro e liberare tempo.",
         link: "https://btcpay.davidcoen.it/apps/jtghn4EuKVcbi5WxbxHde9QYGY6/pos",
         glowColor: "green" as const,
         btnText: "Supporta/Info",
