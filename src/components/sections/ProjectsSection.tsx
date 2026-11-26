@@ -48,14 +48,6 @@ const projects: Project[] = [
         image: "/images/AlanBimbatiBlog.png"
     },
     {
-        title: "Sviluppatore",
-        description: "Sviluppo software su misura: automazioni, gestione e analisi di dati, app web e Android, bot e integrazioni con Bitcoin e Nostr, per semplificare il lavoro e liberare tempo.",
-        link: "https://btcpay.davidcoen.it/apps/jtghn4EuKVcbi5WxbxHde9QYGY6/pos",
-        glowColor: "green" as const,
-        btnText: "Supporta/Info",
-        image: "/images/BotDeveloper.png"
-    },
-    {
         title: "Referente Bitcoin Edu Verona",
         description: "Attivo nella divulgazione e nell'organizzazione di iniziative formative per l'adozione e la comprensione di Bitcoin sul territorio veronese.",
         link: "https://t.me/AlanBimbati",
