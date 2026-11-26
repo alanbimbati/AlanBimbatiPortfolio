@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Github, Linkedin, ExternalLink, Mail, MessageCircle } from "lucide-react";
+import { Github, Linkedin, ExternalLink, Mail, MessageCircle, Youtube } from "lucide-react";
 
 export const TechStackContactSection = () => {
     const stack = [
@@ -12,6 +12,7 @@ export const TechStackContactSection = () => {
     const socials = [
         { name: "GitHub", icon: Github, link: "https://github.com/alanbimbati" },
         { name: "Telegram", icon: MessageCircle, link: "https://t.me/AlanBimbatiBlog" },
+        { name: "YouTube", icon: Youtube, link: "https://www.youtube.com/@alanbimbati" },
         { name: "LinkedIn", icon: Linkedin, link: "https://www.linkedin.com/in/alanbimbati/" },
         { name: "Email", icon: Mail, link: "mailto:alan.bimbati@protonmail.com" }
     ];

@@ -5,8 +5,8 @@ import { Footer } from '@/components/Footer'
 import { ParticlesBackground } from '@/components/ParticlesBackground'
 
 export const metadata: Metadata = {
-    title: 'Alan Bimbati | Builder & Data Manager',
-    description: 'Portfolio of Alan Bimbati - Data Manager, Automation Engineer, AI enthusiast, Bitcoin advocate.',
+    title: 'Alan Bimbati | Developer & Bitcoiner',
+    description: 'Portfolio of Alan Bimbati - Developer, Bitcoiner, Buddista. Sovranità digitale e innovazione.',
 }
 
 export default function RootLayout({

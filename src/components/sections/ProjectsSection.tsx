@@ -11,6 +11,7 @@ type Project = {
     btnText: string;
     image?: string;
     video?: string;
+    youtubeId?: string;
 };
 
 const projects: Project[] = [
@@ -29,6 +30,14 @@ const projects: Project[] = [
         glowColor: "orange" as const,
         btnText: "Scopri To The Mooon",
         image: "/images/tothemooon.png"
+    },
+    {
+        title: "Canale YouTube",
+        description: "Video su Bitcoin e tecnologia per la tua libertà: spiegazioni chiare, notizie e strumenti pratici per riprenderti il controllo dei tuoi soldi e dei tuoi dati.",
+        link: "https://www.youtube.com/@alanbimbati",
+        glowColor: "orange" as const,
+        btnText: "Guarda il canale",
+        youtubeId: "iwsKAvMcuqs"
     },
     {
         title: "Blog Telegram",
@@ -88,6 +97,17 @@ export const ProjectsSection = () => {
                                 transition={{ duration: 0.6 }}
                                 className="w-full md:w-1/2 aspect-video bg-white/5 border border-white/10 rounded-xl overflow-hidden relative flex items-center justify-center group"
                             >
+                                {project.youtubeId ? (
+                                    <iframe
+                                        src={`https://www.youtube-nocookie.com/embed/${project.youtubeId}?rel=0`}
+                                        title={project.title}
+                                        loading="lazy"
+                                        allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                        allowFullScreen
+                                        className="w-full h-full border-0"
+                                    />
+                                ) : (
+                                <>
                                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10 group-hover:from-black/40 transition-colors" />
                                 {project.video ? (
                                     <video
@@ -104,6 +124,8 @@ export const ProjectsSection = () => {
                                         alt={project.title}
                                         className="object-cover w-full h-full opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500"
                                     />
+                                )}
+                                </>
                                 )}
                             </motion.div>
 
