@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { LayoutGrid, List, Search } from "lucide-react";
 import { books, shelves, type Book, type Shelf } from "@/data/books";
@@ -30,9 +31,18 @@ const Cover = ({ book, shelf, index }: { book: Book; shelf: Shelf; index: number
             style={{ background: `linear-gradient(155deg, ${shelf.from}, ${shelf.to})` }}
         >
             {/* Spine crease and page edge, so a gradient reads as a physical book. */}
-            <div className="absolute inset-y-0 left-0 w-3 bg-gradient-to-r from-black/50 via-white/10 to-transparent" />
-            <div className="absolute inset-y-1 right-0 w-[3px] bg-white/20" />
-            <div className="flex h-full flex-col justify-between p-4 pl-6">
+            {book.cover && (
+                <Image
+                    src={book.cover}
+                    alt={`Copertina di ${book.title}`}
+                    fill
+                    sizes="(min-width: 1024px) 16vw, (min-width: 640px) 30vw, 45vw"
+                    className="object-cover"
+                />
+            )}
+            <div className="absolute inset-y-0 left-0 z-10 w-3 bg-gradient-to-r from-black/50 via-white/10 to-transparent" />
+            <div className="absolute inset-y-1 right-0 z-10 w-[3px] bg-white/20" />
+            {!book.cover && <div className="flex h-full flex-col justify-between p-4 pl-6">
                 <span className="text-[10px] font-mono uppercase tracking-[0.2em] text-white/60">
                     {book.series ?? shelf.name}
                 </span>
@@ -46,7 +56,7 @@ const Cover = ({ book, shelf, index }: { book: Book; shelf: Shelf; index: number
                     {book.title}
                 </h3>
                 <span className="text-xs font-medium text-white/80">{book.author}</span>
-            </div>
+            </div>}
         </div>
         <div className="mt-3 space-y-0.5">
             <p className="text-sm font-semibold leading-snug text-white">{book.title}</p>
