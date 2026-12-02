@@ -14,11 +14,12 @@ export const Navbar = () => {
             <Link href="/" className="text-xl font-bold tracking-tighter text-white">
                 A.<span className="text-bitcoin-orange">B</span>_
             </Link>
-            <div className="flex items-center space-x-6 text-sm font-medium text-gray-400">
-                <Link href="#about" className="hover:text-cyber-green transition-colors">Chi Sono</Link>
-                <Link href="#projects" className="hover:text-bitcoin-orange transition-colors">Progetti</Link>
-                <Link href="#community" className="hover:text-bitcoin-orange transition-colors">Community</Link>
-                <Link href="#contact" className="hover:text-white transition-colors">Contatti</Link>
+            <div className="flex items-center space-x-4 sm:space-x-6 text-xs sm:text-sm font-medium text-gray-400">
+                <Link href="/#about" className="hover:text-cyber-green transition-colors">Chi Sono</Link>
+                <Link href="/#projects" className="hover:text-bitcoin-orange transition-colors">Progetti</Link>
+                <Link href="/libri" className="hover:text-cyber-green transition-colors">Libri</Link>
+                <Link href="/#community" className="hover:text-bitcoin-orange transition-colors">Community</Link>
+                <Link href="/#contact" className="hover:text-white transition-colors">Contatti</Link>
             </div>
         </motion.nav>
     );
