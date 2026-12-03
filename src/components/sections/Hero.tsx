@@ -39,7 +39,7 @@ export async function Hero() {
                             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyber-green opacity-60 motion-reduce:animate-none" />
                             <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-cyber-green" />
                         </span>
-                        Disponibile · Verona, IT
+                        Disponibile
                         {height && <span>· Blocco {height.toLocaleString("it-IT")}</span>}
                     </p>
 
@@ -54,23 +54,27 @@ export async function Hero() {
                         Developer <span className="mx-2">/</span> Bitcoiner <span className="mx-2">/</span> Buddista
                     </p>
 
-                    <div className="mt-10 flex flex-col gap-4 sm:flex-row">
+                    <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
                         <a
-                            href="https://tothemooon.it"
-                            target="_blank"
-                            rel="noopener noreferrer"
+                            href="#lavori"
                             className="rounded-full bg-btc px-8 py-4 text-center text-lg font-semibold text-ink transition-transform hover:-translate-y-0.5 hover:bg-btc-light"
                         >
-                            Gioca a To The Mooon →
+                            Scopri i miei lavori ↓
                         </a>
-                        <a
-                            href="https://www.youtube.com/@alanbimbati"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="rounded-full border border-line px-8 py-4 text-center text-lg font-semibold text-paper transition-colors hover:border-paper"
-                        >
-                            Guarda su YouTube
-                        </a>
+                        {[
+                            { href: "https://www.youtube.com/@alanbimbati", label: "Canale YouTube" },
+                            { href: "https://t.me/s/AlanBimbatiBlog", label: "Telegram" },
+                        ].map((cta) => (
+                            <a
+                                key={cta.href}
+                                href={cta.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="rounded-full border border-line px-8 py-4 text-center text-lg font-semibold text-paper transition-colors hover:border-paper"
+                            >
+                                {cta.label}
+                            </a>
+                        ))}
                     </div>
                 </div>
 
@@ -81,7 +85,7 @@ export async function Hero() {
                             <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-ink/95 to-transparent" />
                             <div className="absolute bottom-6 left-6 flex items-center gap-3 rounded-full border border-line bg-ink px-5 py-2.5 text-[15px] font-medium">
                                 <span className="h-2.5 w-2.5 rounded-full bg-btc" />
-                                Referente Bitcoin Edu · Verona
+                                Referente Bitcoin Edu
                             </div>
                         </div>
                     </div>

@@ -12,6 +12,14 @@ const toTheMooon: Work = {
     image: "/images/tothemooon.png",
 };
 
+const barattolo: Work = {
+    title: "Barattolo",
+    tag: "Mercatino su Nostr",
+    desc: "Compra e vendi in satoshi, senza intermediari né censura.",
+    href: "https://barattolo.store/",
+    image: "/images/barattolo.jpg",
+};
+
 const small: Work[] = [
     {
         title: "Ortix",
@@ -35,9 +43,9 @@ const small: Work[] = [
     },
 ];
 
-const Arrow = ({ dark = false }: { dark?: boolean }) => (
+const Arrow = () => (
     <span
-        className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-xl font-bold transition-transform group-hover:-rotate-45 ${dark ? "bg-ink text-btc" : "bg-btc text-ink"}`}
+        className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-xl font-bold transition-transform group-hover:-rotate-45 bg-btc text-ink`}
     >
         →
     </span>
@@ -49,12 +57,12 @@ const Tag = ({ children }: { children: string }) => (
     </span>
 );
 
-const Card = ({ work, big = false }: { work: Work; big?: boolean }) => (
+const Card = ({ work, big = false, tall = false }: { work: Work; big?: boolean; tall?: boolean }) => (
     <a
         href={work.href}
         target="_blank"
         rel="noopener noreferrer"
-        className={`group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-line bg-ink-2 p-6 md:p-7 ${big ? "min-h-[440px] md:min-h-[520px]" : "min-h-[380px] md:min-h-[400px]"}`}
+        className={`group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-line bg-ink-2 p-6 md:p-7 ${big || tall ? "h-full min-h-[440px] md:min-h-[520px]" : "min-h-[380px] md:min-h-[400px]"}`}
     >
         {work.image ? (
             <>
@@ -62,7 +70,7 @@ const Card = ({ work, big = false }: { work: Work; big?: boolean }) => (
                     src={work.image}
                     alt=""
                     fill
-                    sizes={big ? "(min-width: 768px) 780px, 100vw" : "(min-width: 768px) 400px, 100vw"}
+                    sizes={big ? "(min-width: 768px) 780px, 100vw" : "(min-width: 768px) 440px, 100vw"}
                     className="object-cover opacity-85 transition-transform duration-700 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/10 to-transparent" />
@@ -92,26 +100,7 @@ export const WorkSection = () => (
         <SectionHeader num="01" label="Cosa costruisco" title="Lavori in corso" lead="Libri, giochi, mercati e strumenti. Tutto open, tutto in satoshi." />
         <div className="grid gap-5 md:grid-cols-[780px_1fr]">
             <Reveal><Card work={toTheMooon} big /></Reveal>
-            <Reveal delay={0.1}>
-                <a
-                    href="https://barattolo.store/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group relative flex h-full min-h-[440px] flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-btc-light via-btc to-btc-ember p-6 text-ink md:min-h-[520px] md:p-7"
-                >
-                    <div className="flex items-start justify-between">
-                        <span className="font-mono text-[11px] uppercase tracking-[0.14em]">Mercatino su Nostr</span>
-                        <Arrow dark />
-                    </div>
-                    <p className="font-display text-[120px] font-black leading-[0.85] tracking-[-0.06em] transition-transform duration-500 group-hover:-translate-y-1">
-                        21<br />sats
-                    </p>
-                    <div>
-                        <h3 className="font-display text-3xl font-black tracking-[-0.03em] md:text-[34px]">Barattolo</h3>
-                        <p className="mt-3 font-medium leading-relaxed">Compra e vendi in satoshi, senza intermediari né censura.</p>
-                    </div>
-                </a>
-            </Reveal>
+            <Reveal delay={0.1} className="h-full"><Card work={barattolo} tall /></Reveal>
         </div>
         <div className="mt-5 grid gap-5 md:grid-cols-3">
             {small.map((w, i) => (

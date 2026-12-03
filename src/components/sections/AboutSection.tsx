@@ -7,7 +7,7 @@ import { communities } from "@/components/sections/CommunitySection";
 export const AboutSection = () => {
     const stats = [
         { n: "5+", label: "anni senza Meta" },
-        { n: String(books.length), label: "libri in libreria" },
+        { n: String(books.length), label: "libri che mi hanno formato" },
         { n: String(apps.length), label: "app pubblicate" },
         { n: String(communities.length), label: "community" },
     ];

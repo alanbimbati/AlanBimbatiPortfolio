@@ -29,6 +29,7 @@ const config: Config = {
             },
             animation: {
                 marquee: 'marquee 40s linear infinite',
+                'marquee-slow': 'marquee 90s linear infinite',
             },
         },
     },

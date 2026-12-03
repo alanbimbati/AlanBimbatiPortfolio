@@ -24,6 +24,7 @@ export const shelves: Shelf[] = [
     { id: "austriaca", name: "Economia austriaca", tagline: "La moneta senza monopolio", from: "#8c6a2f", to: "#2b1f0c" },
     { id: "politica", name: "Politica", tagline: "Distopie che sembrano cronaca", from: "#8b1e1e", to: "#1f0a0a" },
     { id: "psichedelici", name: "Psichedelici", tagline: "Molecole e piante che aprono la mente", from: "#b0247a", to: "#2a1a6e" },
+    { id: "salute", name: "Salute", tagline: "Corpo, malattia e guarigione", from: "#2f7d6d", to: "#0c2a24" },
 ];
 
 export const books: Book[] = [
@@ -55,4 +56,5 @@ export const books: Book[] = [
 
     { title: "LSD, il mio bambino difficile", cover: "/images/books/lsd-bambino.jpg", original: "LSD – Mein Sorgenkind", author: "Albert Hofmann", year: 1979, shelf: "psichedelici" },
     { title: "Canapa, una storia incredibile", cover: "/images/books/canapa.jpg", author: "Matteo Gracis", year: 2019, shelf: "psichedelici" },
+    { title: "Medicina Sagrada", cover: "/images/books/medicina-sagrada.jpg", author: "Marcello Pamio", year: 2026, shelf: "salute" },
 ];

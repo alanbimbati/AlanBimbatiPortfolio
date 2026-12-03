@@ -4,6 +4,12 @@ import { SectionHeader } from "@/components/SectionHeader";
 
 export const communities = [
     {
+        name: "Barattolo",
+        desc: "Il canale del mercatino in sats: novità, annunci e affari.",
+        href: "https://t.me/barattolostore",
+        image: "/images/barattolo-icon.png",
+    },
+    {
         name: "aROMa",
         desc: "Videogiochi e un bot che tiene viva la chat.",
         href: "https://t.me/aROMaDiVideogiochi",
@@ -26,7 +32,7 @@ export const communities = [
 export const CommunitySection = () => (
     <section id="community" className="mx-auto max-w-[1240px] scroll-mt-24 px-5 pb-24 md:px-0 md:pb-32">
         <SectionHeader num="05" label="Community" title="Spazi che animo" />
-        <div className="grid gap-5 md:grid-cols-3">
+        <div className="grid gap-5 md:grid-cols-2">
             {communities.map((c, i) => (
                 <Reveal key={c.name} delay={i * 0.08}>
                     <a
