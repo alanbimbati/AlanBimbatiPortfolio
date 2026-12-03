@@ -3,6 +3,8 @@ import { Dot } from "@/components/SectionHeader";
 
 // Fetched on the server and cached, so visitors never call a third party.
 async function blockHeight(): Promise<number | null> {
+    // A static build would freeze the height at build time, so it is left out there.
+    if (process.env.NSITE === "1") return null;
     try {
         const res = await fetch("https://mempool.space/api/blocks/tip/height", { next: { revalidate: 600 } });
         if (!res.ok) return null;

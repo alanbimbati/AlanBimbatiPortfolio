@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "build:nsite": "NSITE=1 next build",
+    "deploy:nsite": "NSITE=1 next build && nsyte deploy out --fallback out/404.html"
   },
   "dependencies": {
     "clsx": "^2.1.1",
