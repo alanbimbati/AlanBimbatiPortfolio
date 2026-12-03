@@ -1,26 +1,34 @@
-"use client";
-
-import { motion } from "framer-motion";
 import Link from "next/link";
 
-export const Navbar = () => {
-    return (
-        <motion.nav
-            initial={{ y: -100 }}
-            animate={{ y: 0 }}
-            transition={{ duration: 0.6, ease: "easeOut" }}
-            className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 py-4 border-b border-white/5 bg-black/50 backdrop-blur-md"
-        >
-            <Link href="/" className="text-xl font-bold tracking-tighter text-white">
-                A.<span className="text-bitcoin-orange">B</span>_
+const links = [
+    { href: "/#lavori", label: "Lavori" },
+    { href: "/#app", label: "App" },
+    { href: "/#chi-sono", label: "Chi sono" },
+    { href: "/libri", label: "Libreria" },
+    { href: "/#contatti", label: "Contatti" },
+];
+
+export const Navbar = () => (
+    <nav className="fixed inset-x-0 top-0 z-50 border-b border-line/60 bg-ink/70 backdrop-blur-md">
+        <div className="mx-auto flex max-w-[1240px] items-center justify-between px-5 py-4 md:px-0">
+            <Link href="/" className="font-display text-2xl font-black tracking-tight text-paper">
+                A.B<span className="text-btc">_</span>
             </Link>
-            <div className="flex items-center space-x-4 sm:space-x-6 text-xs sm:text-sm font-medium text-gray-400">
-                <Link href="/#about" className="hover:text-cyber-green transition-colors">Chi Sono</Link>
-                <Link href="/#projects" className="hover:text-bitcoin-orange transition-colors">Progetti</Link>
-                <Link href="/libri" className="hover:text-cyber-green transition-colors">Libri</Link>
-                <Link href="/#community" className="hover:text-bitcoin-orange transition-colors">Community</Link>
-                <Link href="/#contact" className="hover:text-white transition-colors">Contatti</Link>
+            <div className="hidden items-center gap-10 text-[15px] font-medium text-muted md:flex">
+                {links.map((l) => (
+                    <Link key={l.href} href={l.href} className="transition-colors hover:text-paper">
+                        {l.label}
+                    </Link>
+                ))}
             </div>
-        </motion.nav>
-    );
-};
+            <a
+                href="https://t.me/AlanBimbati"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-full border border-line px-5 py-2 text-sm font-semibold text-paper transition-colors hover:border-btc hover:text-btc"
+            >
+                Scrivimi
+            </a>
+        </div>
+    </nav>
+);

@@ -15,7 +15,7 @@ export default function LibriPage() {
                 ← Torna alla home
             </Link>
             <header className="mb-10 mt-6 max-w-2xl">
-                <h1 className="text-5xl font-extrabold tracking-tighter text-white sm:text-6xl">
+                <h1 className="text-5xl font-display font-black tracking-[-0.04em] text-paper sm:text-6xl">
                     La libreria<span className="text-bitcoin-orange">_</span>
                 </h1>
                 <p className="mt-4 text-gray-400">
