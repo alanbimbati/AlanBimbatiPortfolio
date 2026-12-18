@@ -1,14 +1,14 @@
 import { Reveal } from "@/components/Reveal";
 import { Dot } from "@/components/SectionHeader";
 import { books } from "@/data/books";
-import { apps } from "@/components/sections/AppsSection";
+import { AppCount } from "@/components/sections/AppsSection";
 import { communities } from "@/components/sections/CommunitySection";
 
 export const AboutSection = () => {
     const stats = [
         { n: "5+", label: "anni senza Meta" },
         { n: String(books.length), label: "libri che mi hanno formato" },
-        { n: String(apps.length), label: "app pubblicate" },
+        { n: <AppCount />, label: "app pubblicate" },
         { n: String(communities.length), label: "community" },
     ];
     return (
